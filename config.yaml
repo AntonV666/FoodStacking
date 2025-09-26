@@ -1,0 +1,55 @@
+# config.yaml
+
+# Пути
+data_yaml: "./data/data.yaml"
+
+models:
+  - name: "detA_y11m_640"
+    path: "./models/detA_best.pt"
+    imgsz: 640
+    conf: 0.10
+    # iou: 0.70       # (опц) NMS IoU на уровне модели
+    # max_det: 300    # (опц)
+  - name: "detB_y11l_736"
+    path: "./models/detB_best.pt"
+    imgsz: 736
+    conf: 0.10
+  - name: "detC_yolov8m_704"
+    path: "./models/detC_best.pt"
+    imgsz: 704
+    conf: 0.10
+
+# models:
+#   - path: "./models/detA_best.pt"
+#     imgsz: 640
+#     conf: 0.10
+#   - path: "./models/detB_best.pt"
+#     imgsz: 736
+#     conf: 0.10
+#   - path: "./models/detC_best.pt"
+#     imgsz: 704
+#     conf: 0.10
+
+# Параметры стэкинга (Meta Model)
+stacking:
+  use_meta: True            # использовать или нет мета-модель?
+  iou_match_threshold: 0.5     # IoU для объединения боксов из разных моделей в один кластер
+  min_agree: 2                 # минимум моделей, согласных по классу (для majority)
+  meta_model_path: "./out/meta_model.joblib"
+  accept_threshold: 0.80       # порог p_accept для мета-классификатора
+  abstain_on_disagreement: true
+
+# Лёгкая TTA (по желанию)
+tta:
+  enabled: False
+  hflip: False
+
+# Опциональный whitelist по меню
+menu_whitelist:
+  enabled: True
+  excel_path: "./menu/menu.xlsx"
+  date_column: "Date"  
+  class_name_column: "ClassName"   # можно вместо этого указать class_id_column
+  class_id_column: null
+  timezone: "Asia/Ekaterinburg"  # для корректной работы с датой
+

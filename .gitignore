@@ -1,0 +1,78 @@
+# --- Python базовое ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Кеши / тесты / отчёты
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.prof/
+htmlcov/
+.coverage
+.coverage.*
+
+# Сборки / метаданные
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Логи / временные файлы
+*.log
+*.tmp
+*.swp
+*.bak
+
+# --- Проектные артефакты ---
+# Выходы инференса/мета-модели (рекомендуется не хранить в git)
+out/
+
+# Папка для тестовых картинок
+inbox/
+
+# Каталоги с локальными запусками Ultralytics / wandb
+runs/
+runs_ensemble/
+wandb/
+repro_runs/
+
+# Датасет локально (в репо держим только конфиги)
+data/
+# Если хочешь оставить data/data.yaml в репозитории, раскомментируй 2 строки ниже:
+# !data/
+# data/data.yaml
+
+# Модели/веса (большие файлы). Советуются Git LFS или Releases.
+models/
+# Если нужно хранить README по моделям:
+# !models/README.md
+
+# Крупные бинарные форматы (если вдруг попадут в репо — лучше через LFS/Releases)
+*.pt
+*.onnx
+*.engine
+*.trt
+*.joblib
+*.parquet
+*.npz
+*.npy
+
+# Excel/CSV временные (меню можешь держать в репо — тогда закомментируй)
+# *.xlsx
+# *.csv

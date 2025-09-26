@@ -1,0 +1,12 @@
+ultralytics
+numpy
+pandas
+pyyaml
+opencv-python-headless
+scikit-learn
+lightgbm
+openpyxl
+tqdm
+joblib
+pyarrow
+
